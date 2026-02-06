@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Food Selection</title>
+    <link rel="stylesheet" href="css/food.css" />
+  </head>
+  <body>
+    <div id="foodquestion">
+      <b>What food would you like to eat?</b>
+    </div>
+
+    <div class="food-selection">
+      <div class="food-item">
+        <img src="food/burgers.jpeg" alt="Burgers, fries and fried chicken" />
+        <label
+          ><input
+            type="checkbox"
+            name="food"
+            value="Burgers, fries and fried chicken"
+          />
+          burgers and fried chicken</label
+        >
+      </div>
+      <div class="food-item">
+        <img src="food/dog.jpeg" alt="dog" />
+        <label
+          ><input type="checkbox" name="food" value="hotdog" /> hotdog</label
+        >
+      </div>
+      <div class="food-item">
+        <img src="food/koreanfood.jpeg" alt="koreanfood" />
+        <label
+          ><input type="checkbox" name="food" value="Korean food" /> korean
+          food</label
+        >
+      </div>
+      <div class="food-item">
+        <img src="food/pasta.jpeg" alt="pasta" />
+        <label><input type="checkbox" name="food" value="pasta" /> pasta</label>
+      </div>
+      <div class="food-item">
+        <img src="food/pizza.jpeg" alt="pizza" />
+        <label><input type="checkbox" name="food" value="pizza" /> pizza</label>
+      </div>
+      <div class="food-item">
+        <img src="food/salad.jpeg" alt="salad" />
+        <label><input type="checkbox" name="food" value="salad" /> salad</label>
+      </div>
+      <div class="food-item">
+        <img src="food/steak.jpeg" alt="steak" />
+        <label><input type="checkbox" name="food" value="steak" /> steak</label>
+      </div>
+      <div class="food-item">
+        <img src="food/sushi.jpeg" alt="sushi" />
+        <label><input type="checkbox" name="food" value="sushi" /> sushi</label>
+      </div>
+    </div>
+    <button class="button" id="continueBtn">Continue Hihihhh...</button>
+
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+      import {
+        getFirestore,
+        collection,
+        addDoc,
+        serverTimestamp,
+      } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+      // 🔑 Firebase config (өөрийнхөө project-оор солино)
+      const firebaseConfig = {
+        apiKey: "AIzaSyCvCnR2qcVzBhK8VhfldGsfWS4LYAx4p8k",
+        authDomain: "testdate-8f4df.firebaseapp.com",
+        projectId: "testdate-8f4df",
+        storageBucket: "testdate-8f4df.firebasestorage.app",
+        messagingSenderId: "301842015446",
+        appId: "1:301842015446:web:34ea22881ebd9179195577",
+        measurementId: "G-6JK1265VCG",
+      };
+
+      const app = initializeApp(firebaseConfig);
+      const db = getFirestore(app);
+
+      const btn = document.getElementById("continueBtn");
+
+      btn.addEventListener("click", async () => {
+        const selectedFoods = [];
+
+        document
+          .querySelectorAll('input[name="food"]:checked')
+          .forEach((el) => selectedFoods.push(el.value));
+
+        if (selectedFoods.length === 0) {
+          alert("Please select at least one food 🍕");
+          return;
+        }
+
+        try {
+          // 1️⃣ Firebase-д хадгална
+          await addDoc(collection(db, "foodSelections"), {
+            foods: selectedFoods,
+            createdAt: serverTimestamp(),
+          });
+
+          // 2️⃣ ДАРАА нь заавал шилжинэ
+          window.location.href = "dessert.html";
+        } catch (err) {
+          console.error(err);
+          alert("Save failed 😢");
+        }
+      });
+    </script>
+  </body>
+</html>

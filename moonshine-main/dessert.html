@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dessert</title>
+    <link rel="stylesheet" href="css/dessert.css" />
+  </head>
+  <body>
+    <div id="dessertquestion">Which dessert we eatin cuh</div>
+
+    <div class="dessert-selection">
+      <div class="dessert-item">
+        <img src="food/boba.jpeg" alt="boba" />
+        <label
+          ><input type="checkbox" name="dessert" value="boba" /> boba</label
+        >
+      </div>
+      <div class="dessert-item">
+        <img src="food/churro.jpeg" alt="churro" />
+        <label
+          ><input type="checkbox" name="dessert" value="churro" /> churro</label
+        >
+      </div>
+      <div class="dessert-item">
+        <img src="food/che.jpeg" alt="che" />
+        <label><input type="checkbox" name="dessert" value="che" /> che</label>
+      </div>
+      <div class="dessert-item">
+        <img src="food/mochi.jpeg" alt="mochi" />
+        <label
+          ><input type="checkbox" name="dessert" value="mochi" /> mochi</label
+        >
+      </div>
+      <div class="dessert-item">
+        <img src="food/randombun.jpeg" alt="randombun" />
+        <label
+          ><input type="checkbox" name="dessert" value="randombun" /> random
+          bun</label
+        >
+      </div>
+      <div class="dessert-item">
+        <img src="food/taiyaki.jpeg" alt="taiyaki" />
+        <label
+          ><input type="checkbox" name="dessert" value="taiyaki" />
+          taiyaki</label
+        >
+      </div>
+    </div>
+    <button class="button" id="continueBtn">Continue UwU</button>
+
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+      import {
+        getFirestore,
+        collection,
+        addDoc,
+        serverTimestamp,
+      } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+      // 🔑 Firebase config
+      const firebaseConfig = {
+        apiKey: "AIzaSyCvCnR2qcVzBhK8VhfldGsfWS4LYAx4p8k",
+        authDomain: "testdate-8f4df.firebaseapp.com",
+        projectId: "testdate-8f4df",
+        storageBucket: "testdate-8f4df.firebasestorage.app",
+        messagingSenderId: "301842015446",
+        appId: "1:301842015446:web:34ea22881ebd9179195577",
+      };
+
+      const app = initializeApp(firebaseConfig);
+      const db = getFirestore(app);
+
+      const btn = document.getElementById("continueBtn");
+
+      btn.addEventListener("click", async () => {
+        const selectedDesserts = [];
+
+        document
+          .querySelectorAll('input[name="dessert"]:checked')
+          .forEach((el) => selectedDesserts.push(el.value));
+
+        if (selectedDesserts.length === 0) {
+          alert("Please select at least one dessert 🍰");
+          return;
+        }
+
+        try {
+          // 🍰 Dessert-ийг тусдаа collection-д хадгална
+          await addDoc(collection(db, "dessertSelections"), {
+            desserts: selectedDesserts,
+            createdAt: serverTimestamp(),
+          });
+
+          // ➡️ Дараагийн хуудас
+          window.location.href = "activities.html";
+        } catch (err) {
+          console.error(err);
+          alert("Save failed 😢");
+        }
+      });
+    </script>
+  </body>
+</html>

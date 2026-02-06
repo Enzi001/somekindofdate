@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Activities</title>
+    <link rel="stylesheet" href="css/activities.css" />
+  </head>
+  <body>
+    <div id="activityquestion"><b>What are we doing after?</b></div>
+
+    <div class="activities-selection">
+      <div class="activity-item">
+        <img
+          src="https://media-cdn.tripadvisor.com/media/attractions-splice-spp-674x446/09/a0/b0/df.jpg"
+          alt="aquarium"
+        />
+        <label>
+          <input type="checkbox" name="activities" value="aquarium" />
+          chilling and talk at ...
+        </label>
+      </div>
+
+      <div class="activity-item">
+        <img src="activities/arcade.jpeg" alt="arcade" />
+        <label>
+          <input type="checkbox" name="activities" value="arcade" />
+          arcade
+        </label>
+      </div>
+
+      <div class="activity-item">
+        <img src="activities/cinema.jpeg" alt="cinema" />
+        <label>
+          <input type="checkbox" name="activities" value="cinema" />
+          cinema
+        </label>
+      </div>
+
+      <div class="activity-item">
+        <img src="activities/keramika.jpeg" alt="ceramics" />
+        <label>
+          <input type="checkbox" name="activities" value="ceramics" />
+          ceramics
+        </label>
+      </div>
+
+      <div class="activity-item">
+        <img src="activities/kunsthalle.jpeg" alt="kunsthalle" />
+        <label>
+          <input type="checkbox" name="activities" value="exhibition" />
+          exhibition
+        </label>
+      </div>
+
+      <div class="activity-item">
+        <img src="activities/park.jpeg" alt="park" />
+        <label>
+          <input type="checkbox" name="activities" value="park" />
+          park
+        </label>
+      </div>
+    </div>
+
+    <!-- ❌ inline onclick УСТГАВ -->
+    <button class="button" id="continueBtn" type="button">Last page ...</button>
+
+    <!-- ✅ Firebase + JS -->
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+      import {
+        getFirestore,
+        collection,
+        addDoc,
+        serverTimestamp,
+      } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+      // 🔑 Firebase config
+      const firebaseConfig = {
+        apiKey: "AIzaSyCvCnR2qcVzBhK8VhfldGsfWS4LYAx4p8k",
+        authDomain: "testdate-8f4df.firebaseapp.com",
+        projectId: "testdate-8f4df",
+        storageBucket: "testdate-8f4df.firebasestorage.app",
+        messagingSenderId: "301842015446",
+        appId: "1:301842015446:web:34ea22881ebd9179195577",
+      };
+
+      const app = initializeApp(firebaseConfig);
+      const db = getFirestore(app);
+
+      const btn = document.getElementById("continueBtn");
+
+      btn.addEventListener("click", async () => {
+        const selectedActivities = [];
+
+        document
+          .querySelectorAll('input[name="activities"]:checked')
+          .forEach((el) => selectedActivities.push(el.value));
+
+        if (selectedActivities.length === 0) {
+          alert("Please select at least one activity 🎡");
+          return;
+        }
+
+        try {
+          // 🎯 Activities хадгалах
+          await addDoc(collection(db, "activitySelections"), {
+            activities: selectedActivities,
+            createdAt: serverTimestamp(),
+          });
+
+          // ➡️ Сүүлийн хуудас руу
+          window.location.href = "lastpage.html";
+        } catch (err) {
+          console.error(err);
+          alert("Save failed 😢");
+        }
+      });
+    </script>
+  </body>
+</html>
